@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>正方形中摺出正△與最大正△｜歐氏幾何・三角函數・代數極值・空間變換</title>
+  <title>正方形中摺出正△與最大正△｜歐氏幾何・三角函數・代數極值・空間變換</title><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../fold-180.png"><meta name="theme-color" content="#123e61"><script defer src="../app.js"></script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpolygon points='16,6 26,24 6,24' fill='rgba(255,255,255,0.25)' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cline x1='16' y1='6' x2='16' y2='24' stroke='%23fff' stroke-width='1.5' stroke-dasharray='2.5 2'/%3E%3C/svg%3E" />
   <style>
     /* ==================== 1. 設計系統與全域變數 ==================== */
@@ -302,7 +302,7 @@
       .tab-bar #teach-mode-btn, .tab-bar #sfx-toggle-btn { order: 2; }
     }
     @media (min-width: 860px) {
-      .quiz-link { display: none; }
+      .quiz-link { margin-left: 6px; padding: 10px; font-size: 14px; }
     }
 
     /* ==================== 4. 主要版面容器 ==================== */
@@ -1390,6 +1390,24 @@
     }
   </style>
 <style>
+@media screen and (max-width: 850px) {
+ body {overflow-wrap:anywhere}
+ button, a.tbtn, .nav-btn, .ctrl-btn, .float-btn, .abtn, .tbtn,select {min-height:44px;touch-action:manipulation;white-space:normal;max-width:100%;box-sizing:border-box}
+ input[type=range]{min-height:36px;min-width:0;max-width:100%}
+ input[type=text],input[type=number],select{font-size:16px;min-width:0;max-width:100%}
+ .main-grid,.canvas-card,.card,.controls,.panel,.nav-btn,.float-btn{min-width:0}
+ .formula,.math-block,.equation,pre{max-width:100%;overflow-x:auto}
+ .toolbar{position:static;padding:10px;gap:8px}
+ .toolbar .tgroup{min-width:0;max-width:100%;flex-wrap:wrap;justify-content:center}
+ .toolbar .tselect{min-width:0;max-width:100%;font-size:16px}
+ .pages-wrap{align-items:flex-start;padding:10px 0 28px;overflow-x:auto}
+ .pages-wrap .sheet{flex:none;align-self:flex-start;margin-inline:auto;zoom:var(--paper-scale,1);overflow-wrap:normal}
+ .paper-tools{display:flex;justify-content:center;gap:8px;position:sticky;top:0;z-index:55;background:#eef2f7;padding:6px}
+ .paper-tools button{background:white;border:1px solid #94a3b8;border-radius:10px;color:#1e293b;font-weight:bold;padding:6px 16px}
+ .paper-tools [aria-pressed=true]{color:white;background:#1d4ed8}
+}
+@media print, screen and (min-width:851px){.paper-tools{display:none}}
+</style><style>
 .foldcard{box-sizing:border-box;background:white;color:#182e40;font:11pt/1.65 sans-serif;max-width:190mm;padding:4mm;margin:16px auto;border:1px solid #abbec4}
 #foldchoice{background:white;color:#153c52;padding:8px;border:1px solid #789;border-radius:8px;max-width:100%}
 @media print{
@@ -1430,7 +1448,7 @@ body[data-fold="both"] .foldcard,.foldcard+.foldcard:not(.chosen){break-before:p
 
       <!-- 五大功能分頁 + 教學模式 + 音效 -->
       <nav class="tab-bar" role="tablist">
-        <a class="tab-btn" href="https://yushufen-math.github.io/" onclick="if(location.protocol==='file:'){location.href='../數學摺紙教學總目錄/index.html';return false;}" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;">← 課程總目錄</a>
+        <a class="tab-btn" href="../index.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;">← 課程總目錄</a>
         <a class="quiz-link" href="../student.html#u1" style="background:#174997;color:white;border-radius:10px;text-decoration:none">單元小測驗 →</a>
         <button id="tab-btn-1" class="tab-btn active" onclick="switchTab(1)"><span>① 底邊正△<span class="wide-label">摺紙</span></span></button>
         <button id="tab-btn-2" class="tab-btn" onclick="switchTab(2)"><span>② 最大正△<span class="wide-label">摺紙</span></span></button>
@@ -1940,7 +1958,7 @@ body[data-fold="both"] .foldcard,.foldcard+.foldcard:not(.chosen){break-before:p
           <button class="ws-action-btn ans" onclick="toggleAnswerKey()">👁 顯示/隱藏解答</button>
           <button id="ws-quiz-btn" class="ws-action-btn ans" onclick="toggleQuizMode()">📝 測驗模式</button>
           <button class="ws-action-btn ans" onclick="resetWorksheet()">↺ 清除重填</button>
-          <select aria-label="列印範圍" id="foldchoice"><option value="both">學習單＋全部底圖</option><option value="">只印學習單</option><option value="all">只印全部底圖</option><option value="fold0">只印底圖 1・以底邊 AB 摺正三角形</option><option value="fold1">只印底圖 2・挑戰最大正三角形</option><option value="fold2">只印底圖 3・延伸練習｜最大正六邊形</option></select><button class="ws-action-btn print" onclick="window.print()">🖨️ 列印 (A4)</button>
+          <select aria-label="列印範圍" id="foldchoice"><option value="both">學習單＋全部底圖</option><option value="">只印學習單</option><option value="all">只印全部底圖</option><option value="fold0">只印底圖 1・以底邊 AB 摺正三角形</option><option value="fold1">只印底圖 2・挑戰最大正三角形</option><option value="fold2">只印底圖 3・延伸練習｜最大正六邊形</option></select><button class="ws-action-btn print" onclick="window.print()">🖨️ 列印學習單 (A4)</button>
         </div>
       </div>
 
@@ -2199,7 +2217,8 @@ body[data-fold="both"] .foldcard,.foldcard+.foldcard:not(.chosen){break-before:p
 <g fill="#123d50" text-anchor="middle" font-size="4" font-weight="bold"><circle cx="75" cy="75" r=".85"/><text x="75" y="73">O</text></g></svg>
 <div style="border-top:1px solid #789;padding:10px 0">實測　量出相鄰兩邊 ______ cm、______ cm　 內角 ______ °</div>
 <svg viewBox="0 0 54 9" style="width:54mm;vertical-align:middle"><path d="M2 5h50 M2 1v6 M12 3v2 M22 3v2 M32 3v2 M42 3v2 M52 1v6" stroke="#222" stroke-width=".35"/></svg>　校正尺 5 cm　｜　A4 直向，請選 100% 實際大小
-</section><script>
+</section><script src="../paper.js"></script>
+  <script>
 window.addEventListener('beforeprint',()=>{
 const mode=document.getElementById('foldchoice').value;
 if(mode)document.body.dataset.fold=mode;else delete document.body.dataset.fold;
@@ -2294,13 +2313,18 @@ document.querySelectorAll('.foldcard').forEach(el=>el.classList.toggle('chosen',
       if (side === 'front') dir = cz < 0 ? -1 : 1;
       else dir = cz > 0 ? -1 : 1;
 
-      const theta = dir * Math.PI * progress;
-      const cosT = Math.cos(theta);
-      const sinT = Math.sin(theta);
+      // Integrate a circular arc across the flap. Curvature vanishes at both endpoints.
       const dotUV = ux * vx + uy * vy + uz * vz;
+      const r = Math.hypot(cx,cy,cz);
+      const bend = .16 * Math.sin(Math.PI*progress) * r;
+      const theta = dir * (Math.PI * progress - bend);
+      const chord = Math.abs(bend)<1e-7 ? 1 : Math.sin(bend)/bend;
+      const cosT = chord*Math.cos(theta);
+      const sinT = chord*Math.sin(theta);
       const oneMinusCos = 1 - cosT;
 
       return {
+        _fold: {P,L1,L2,progress,side},
         x: a.x + vx * cosT + cx * sinT + ux * dotUV * oneMinusCos,
         y: a.y + vy * cosT + cy * sinT + uy * dotUV * oneMinusCos,
         z: a.z + vz * cosT + cz * sinT + uz * dotUV * oneMinusCos
@@ -2378,7 +2402,26 @@ document.querySelectorAll('.foldcard').forEach(el=>el.classList.toggle('chosen',
 
       function addPoly(pts, frontColor, backColor, stroke, lineWidth = 1.6, zBias = 0, castShadow = false, lineDash = null) {
         const camPts = pts.map((pt) => camera.toCam(pt));
-        const screenPts = pts.map((pt) => camera.project(pt));
+        // Sample sloping edges in the unfolded sheet before projecting them.
+        const hinge = pts.find(p=>p._fold)?._fold;
+        let outline=pts;
+        if (hinge && hinge.progress>0 && hinge.progress<1) {
+          const {L1,L2,progress,side}=hinge;
+          const onAxis=p=>Math.abs((p.x-L1.x)*(L2.y-L1.y)-(p.y-L1.y)*(L2.x-L1.x))<1e-7;
+          if(pts.every(p=>p._fold ? p._fold.L1===L1 && p._fold.L2===L2 && p._fold.progress===progress && p._fold.side===side : onAxis(p))){
+            outline=[];
+            pts.forEach((p,i)=>{
+              const q=pts[(i+1)%pts.length], a=p._fold?.P||p, b=q._fold?.P||q;
+              outline.push(p);
+              for(let j=1;j<12;j++){
+                const t=j/12;
+                const m=p3(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,(a.z||0)*(1-t)+(b.z||0)*t);
+                outline.push(fold3D(m,L1,L2,progress,side));
+              }
+            });
+          }
+        }
+        const screenPts = outline.map((pt) => camera.project(pt));
 
         let avgZ = 0;
         let cx = 0, cy = 0, cz = 0;
@@ -2414,12 +2457,12 @@ document.querySelectorAll('.foldcard').forEach(el=>el.classList.toggle('chosen',
         }
 
         if (castShadow && maxWorldZ > 0.04) {
-          const shPts = pts.map((pt) => {
+          const shPts = outline.map((pt) => {
             const lift = Math.max(0, pt.z || 0);
-            return camera.project(p3(pt.x + lift * 0.08, pt.y - lift * 0.06, -0.025));
+            return camera.project(p3(pt.x + lift * 0.23, pt.y - lift * 0.17, -0.025));
           });
           faces.push({
-            screenPts: shPts,
+            screenPts: shPts, blur: 2 + 9 * maxWorldZ,
             avgZ: -10,
             zBias: -100,
             fill: 'rgba(15, 23, 42, 0.13)',
@@ -2429,7 +2472,7 @@ document.querySelectorAll('.foldcard').forEach(el=>el.classList.toggle('chosen',
           });
         }
 
-        faces.push({ screenPts, avgZ, zBias, fill, stroke, lineWidth, lineDash });
+        faces.push({ isFront, base: zBias === 0 && !castShadow && pts.every(p => Math.abs(p.z || 0) < 1e-6), screenPts, avgZ, zBias, fill, stroke, lineWidth, lineDash });
       }
 
       function flush(ctx) {
@@ -2444,7 +2487,8 @@ document.querySelectorAll('.foldcard').forEach(el=>el.classList.toggle('chosen',
           ctx.closePath();
           if (f.fill) {
             ctx.fillStyle = f.fill;
-            ctx.fill();
+            if(f.blur){ ctx.shadowBlur=f.blur; ctx.shadowColor=f.fill; ctx.fill(); }
+            else paintPaper(ctx,f.screenPts,null,paperView.opacity(f.isFront === false,f.base));
           }
           if (f.stroke) {
             if (f.lineDash) ctx.setLineDash(f.lineDash);
@@ -4302,13 +4346,15 @@ document.querySelectorAll('.foldcard').forEach(el=>el.classList.toggle('chosen',
     }
 
     /* ==================== 7. 視窗縮放與頁面初始化 ==================== */
-    window.addEventListener('resize', () => {
+    function redrawPaperViews() {
       renderM1();
       renderM2();
       renderM3();
       renderCmp1();
       updateCmpExplorer(document.getElementById('cmp-theta-slider').value);
-    });
+    }
+    window.addEventListener('resize', redrawPaperViews);
+    window.addEventListener('paperchange', redrawPaperViews);
 
     function bindOrbit3D(canvasId, cam, renderFn) {
       const canvas = document.getElementById(canvasId);
